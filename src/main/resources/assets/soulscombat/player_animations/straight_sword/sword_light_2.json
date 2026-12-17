@@ -1,0 +1,283 @@
+{
+ "version": 3,
+ "name": "sword_light_2",
+ "emote": {
+  "beginTick": 0,
+  "endTick": 16,
+  "stopTick": 17,
+  "isLoop": false,
+  "degrees": true,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "OUTQUAD",
+    "rightArm": {
+     "pitch": -30,
+     "yaw": 12,
+     "roll": 8
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "OUTQUAD",
+    "leftArm": {
+     "pitch": -12,
+     "yaw": -8,
+     "roll": -12
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "OUTQUAD",
+    "torso": {
+     "pitch": 0,
+     "yaw": 14,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "OUTQUAD",
+    "rightLeg": {
+     "pitch": -8,
+     "yaw": 6,
+     "roll": 2
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "OUTQUAD",
+    "leftLeg": {
+     "pitch": 10,
+     "yaw": -6,
+     "roll": -2
+    }
+   },
+   {
+    "tick": 5,
+    "easing": "INCUBIC",
+    "rightArm": {
+     "pitch": -85,
+     "yaw": -65,
+     "roll": -10
+    }
+   },
+   {
+    "tick": 5,
+    "easing": "INCUBIC",
+    "leftArm": {
+     "pitch": 15,
+     "yaw": 0,
+     "roll": -25
+    }
+   },
+   {
+    "tick": 5,
+    "easing": "INCUBIC",
+    "torso": {
+     "pitch": 0,
+     "yaw": -35,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 5,
+    "easing": "INCUBIC",
+    "rightLeg": {
+     "pitch": -8,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 5,
+    "easing": "INCUBIC",
+    "leftLeg": {
+     "pitch": 8,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "LINEAR",
+    "rightArm": {
+     "pitch": -90,
+     "yaw": 5,
+     "roll": -10
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "LINEAR",
+    "leftArm": {
+     "pitch": -10,
+     "yaw": 0,
+     "roll": -30
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "LINEAR",
+    "torso": {
+     "pitch": 5,
+     "yaw": 5,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "LINEAR",
+    "rightLeg": {
+     "pitch": 12,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "LINEAR",
+    "leftLeg": {
+     "pitch": -12,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "OUTQUAD",
+    "rightArm": {
+     "pitch": -80,
+     "yaw": 75,
+     "roll": -10
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "OUTQUAD",
+    "leftArm": {
+     "pitch": -25,
+     "yaw": 0,
+     "roll": -25
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "OUTQUAD",
+    "torso": {
+     "pitch": 8,
+     "yaw": 35,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "OUTQUAD",
+    "rightLeg": {
+     "pitch": 12,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "OUTQUAD",
+    "leftLeg": {
+     "pitch": -12,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "INOUTSINE",
+    "rightArm": {
+     "pitch": -80,
+     "yaw": 75,
+     "roll": -10
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "INOUTSINE",
+    "leftArm": {
+     "pitch": -25,
+     "yaw": 0,
+     "roll": -25
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "INOUTSINE",
+    "torso": {
+     "pitch": 8,
+     "yaw": 35,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "INOUTSINE",
+    "rightLeg": {
+     "pitch": 12,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 10,
+    "easing": "INOUTSINE",
+    "leftLeg": {
+     "pitch": -12,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "INOUTSINE",
+    "rightArm": {
+     "pitch": -30,
+     "yaw": 12,
+     "roll": 8
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "INOUTSINE",
+    "leftArm": {
+     "pitch": -12,
+     "yaw": -8,
+     "roll": -12
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "INOUTSINE",
+    "torso": {
+     "pitch": 0,
+     "yaw": 14,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "INOUTSINE",
+    "rightLeg": {
+     "pitch": -8,
+     "yaw": 6,
+     "roll": 2
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "INOUTSINE",
+    "leftLeg": {
+     "pitch": 10,
+     "yaw": -6,
+     "roll": -2
+    }
+   }
+  ]
+ }
+}

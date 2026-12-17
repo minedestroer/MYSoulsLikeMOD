@@ -1,0 +1,95 @@
+{
+ "version": 3,
+ "name": "sword_run",
+ "emote": {
+  "beginTick": 0,
+  "endTick": 12,
+  "stopTick": 13,
+  "isLoop": true,
+  "returnTick": 0,
+  "degrees": true,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "INOUTSINE",
+    "rightArm": {
+     "pitch": 22,
+     "yaw": 8,
+     "roll": 18
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "INOUTSINE",
+    "leftArm": {
+     "pitch": -50,
+     "yaw": 0,
+     "roll": -12
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "INOUTSINE",
+    "torso": {
+     "pitch": 7,
+     "yaw": 8,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "INOUTSINE",
+    "rightArm": {
+     "pitch": 34,
+     "yaw": 8,
+     "roll": 18
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "INOUTSINE",
+    "leftArm": {
+     "pitch": 30,
+     "yaw": 0,
+     "roll": -12
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "INOUTSINE",
+    "torso": {
+     "pitch": 7,
+     "yaw": -4,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 12,
+    "easing": "INOUTSINE",
+    "rightArm": {
+     "pitch": 22,
+     "yaw": 8,
+     "roll": 18
+    }
+   },
+   {
+    "tick": 12,
+    "easing": "INOUTSINE",
+    "leftArm": {
+     "pitch": -50,
+     "yaw": 0,
+     "roll": -12
+    }
+   },
+   {
+    "tick": 12,
+    "easing": "INOUTSINE",
+    "torso": {
+     "pitch": 7,
+     "yaw": 8,
+     "roll": 0
+    }
+   }
+  ]
+ }
+}

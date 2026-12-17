@@ -1,0 +1,71 @@
+{
+  "itemTag": "soulscombat:straight_swords",
+  "light": [
+    {
+      "id": "sword_light_1",
+      "animation": "soulscombat:sword_light_1",
+      "activeStart": 6,
+      "activeEnd": 9,
+      "duration": 17,
+      "bufferFrom": 5,
+      "chainTick": 12,
+      "damageMultiplier": 1.0,
+      "reach": 3.0,
+      "sweepFrom": 70,
+      "sweepTo": -60,
+      "lungeTick": 6,
+      "lungeStrength": 0.18,
+      "extraKnockback": 0.0
+    },
+    {
+      "id": "sword_light_2",
+      "animation": "soulscombat:sword_light_2",
+      "activeStart": 5,
+      "activeEnd": 8,
+      "duration": 16,
+      "bufferFrom": 4,
+      "chainTick": 11,
+      "damageMultiplier": 1.05,
+      "reach": 3.0,
+      "sweepFrom": -70,
+      "sweepTo": 60,
+      "lungeTick": 5,
+      "lungeStrength": 0.18,
+      "extraKnockback": 0.0
+    },
+    {
+      "id": "sword_light_3",
+      "animation": "soulscombat:sword_light_3",
+      "activeStart": 8,
+      "activeEnd": 11,
+      "duration": 22,
+      "bufferFrom": 7,
+      "chainTick": 16,
+      "damageMultiplier": 1.35,
+      "reach": 3.3,
+      "sweepFrom": -15,
+      "sweepTo": 15,
+      "lungeTick": 8,
+      "lungeStrength": 0.35,
+      "extraKnockback": 0.25
+    }
+  ],
+  "heavy": [
+    {
+      "id": "sword_heavy",
+      "animation": "soulscombat:sword_heavy",
+      "activeStart": 13,
+      "activeEnd": 16,
+      "duration": 31,
+      "bufferFrom": 12,
+      "chainTick": 24,
+      "damageMultiplier": 1.9,
+      "reach": 3.5,
+      "sweepFrom": -20,
+      "sweepTo": 20,
+      "lungeTick": 13,
+      "lungeStrength": 0.45,
+      "extraKnockback": 0.6
+    }
+  ]
+}

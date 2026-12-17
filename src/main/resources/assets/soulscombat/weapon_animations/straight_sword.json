@@ -1,0 +1,6 @@
+{
+  "itemTag": "soulscombat:straight_swords",
+  "idle": "soulscombat:sword_idle",
+  "walk": "soulscombat:sword_walk",
+  "run": "soulscombat:sword_run"
+}
