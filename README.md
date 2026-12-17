@@ -2,22 +2,16 @@
 
 Minecraft 1.21.1, NeoForge 21.1.268, Player Animator 2.0.4+1.21.1, Java 21.
 
-## Status: read this first
+## Status
 
-**This has not been compiled against Minecraft or NeoForge, and has never run in game.** The machine it was
-written on could not reach the NeoForge, Mojang or KosmX Maven servers. Neither phase is complete until it has.
+The mod **compiles and its tests pass** in the GitHub Actions build. It has **not been run in game**, so
+neither phase is verified as working.
 
 | Part | State |
 |---|---|
-| Combat rules (`core/`) | Compiled and tested |
-| Animation controller, stance rules (`client/animation/`) | Tested on Player Animator's real layer stack |
-| 7 sword animations | Loaded by the real parser. Never viewed on a player model |
-| Minecraft-facing code (`server/`, `network/`, rest of `client/`) | Parses as valid Java only. **Not type-checked** |
-| Gradle build, GitHub workflow | Never run |
-
-Names not confirmed from available source: `EnchantmentHelper.modifyDamage` and `doPostAttackEffects`,
-`Entity.hurtMarked`, `LivingEntity.hasLineOfSight`, `OwnableEntity.getOwnerUUID`, `MinecraftServer.isPvpAllowed`,
-`Input.forwardImpulse`, and the player state checks in `AnimationManager`. Others may be wrong too.
+| Combat rules and animation controller | Compiled and tested |
+| Minecraft-facing code | Compiled. Never run |
+| 7 sword animations | Loaded by Player Animator's parser. Never viewed on a player model |
 
 ## Build
 
