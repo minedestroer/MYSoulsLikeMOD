@@ -13,6 +13,13 @@ neither phase is verified as working.
 | Minecraft-facing code | Compiled. Never run |
 | 7 sword animations | Loaded by Player Animator's parser. Never viewed on a player model |
 
+## Previewing animations
+
+    python3 tools/preview/build_preview.py
+
+Open `tools/preview/preview.html` in a browser. It is approximate: sword angle, cross-fades and whole-body
+("body") or bend keys are not reproduced.
+
 ## Build
 
     ./gradlew build        # jar in build/libs/
