@@ -64,6 +64,37 @@ def animation(name, duration, active_start, active_end, windup, strike, follow):
                       "isLoop": False, "degrees": True, "moves": moves}}
 
 
+def hand_keys(name, duration, keys):
+    """Full control: keys are (tick, easing, {part: (pitch, yaw, roll)}). Parts may include rightItem,
+    which turns the held blade separately from the arm."""
+    moves = [{"tick": t, "easing": easing, part: dict(zip(AXES, angles))}
+             for t, easing, p in keys for part, angles in p.items()]
+    return {"version": 3, "name": name,
+            "emote": {"beginTick": 0, "endTick": duration, "stopTick": duration + 1,
+                      "isLoop": False, "degrees": True, "moves": moves}}
+
+
+L = (-8, 6, 2); R = (10, -6, -2)   # idle legs
+# Diagonal downward cut from the right shoulder into a lunge (reference: Elden Ring straight sword light 1).
+LIGHT_1 = [
+    (0, "OUTQUAD", {"rightArm": (-30, 12, 8), "leftArm": (-12, -8, -12), "torso": (0, 14, 0),
+                    "rightLeg": L, "leftLeg": R, "rightItem": (0, 0, 0)}),
+    (3, "INOUTSINE", {"rightArm": (-120, 55, 20), "leftArm": (-15, -20, -25), "torso": (-6, 30, 0),
+                      "rightLeg": (14, 0, 0), "leftLeg": (-12, 0, 0), "rightItem": (-20, 0, 15)}),
+    (6, "INQUART", {"rightArm": (-170, 40, 28), "leftArm": (-5, -35, -40), "torso": (-10, 42, 0),
+                    "rightLeg": (22, 0, 0), "leftLeg": (-22, 0, 0), "rightItem": (-40, 0, 25)}),
+    (8, "LINEAR", {"rightArm": (-100, -5, 12), "leftArm": (10, -25, -35), "torso": (20, -22, 0),
+                   "rightLeg": (32, 0, 0), "leftLeg": (-45, 0, 0), "rightItem": (50, 0, 10)}),
+    (9, "OUTQUAD", {"rightArm": (-55, -55, 6), "leftArm": (22, -15, -30), "torso": (30, -38, 0),
+                    "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (70, 0, -10)}),
+    (11, "INOUTSINE", {"rightArm": (-45, -60, 6), "leftArm": (24, -15, -30), "torso": (30, -38, 0),
+                       "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (70, 0, -10)}),
+    (17, "INOUTSINE", {"rightArm": (-30, 12, 8), "leftArm": (-12, -8, -12), "torso": (0, 14, 0),
+                       "rightLeg": L, "leftLeg": R, "rightItem": (0, 0, 0)}),
+]
+CUSTOM = {"sword_light_1": LIGHT_1}
+
+
 # name, (activeStart, activeEnd, duration, bufferFrom, chainTick), damage, reach, sweep,
 # (lungeTick, lungeStrength), knockback, windup, strike, follow-through
 ATTACKS = {
@@ -96,7 +127,10 @@ def main():
         moveset[chain] = []
         for name, timing, damage, reach, sweep, lunge, knockback, *poses in attacks:
             start, end, duration, buffer_from, chain_tick = timing
-            write(name, animation(name, duration, start, end, *poses))
+            if name in CUSTOM:
+                write(name, hand_keys(name, duration, CUSTOM[name]))
+            else:
+                write(name, animation(name, duration, start, end, *poses))
             moveset[chain].append({
                 "id": name, "animation": f"soulscombat:{name}",
                 "activeStart": start, "activeEnd": end, "duration": duration,
