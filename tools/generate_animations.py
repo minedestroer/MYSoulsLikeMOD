@@ -88,19 +88,21 @@ LIGHT_1 = [
                    "rightLeg": (32, 0, 0), "leftLeg": (-45, 0, 0), "rightItem": (30, 0, 10)}),
     (9, "OUTQUAD", {"head": (14, -20, -6), "rightArm": (-55, -55, 6), "leftArm": (22, -15, -30), "torso": (30, -38, 0),
                     "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (38, 0, -10)}),
-    (11, "INOUTSINE", {"head": (12, -20, -6), "rightArm": (-45, -60, 6), "leftArm": (24, -15, -30), "torso": (30, -38, 0),
+    (12, "INOUTSINE", {"head": (12, -20, -6), "rightArm": (-45, -60, 6), "leftArm": (24, -15, -30), "torso": (30, -38, 0),
                        "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (38, 0, -10)}),
-    (17, "INOUTSINE", {"head": (0, 0, 0), "rightArm": (-30, 12, 8), "leftArm": (-12, -8, -12), "torso": (0, 14, 0),
+    (20, "INOUTSINE", {"head": (0, 0, 0), "rightArm": (-30, 12, 8), "leftArm": (-12, -8, -12), "torso": (0, 14, 0),
                        "rightLeg": L, "leftLeg": R, "rightItem": (0, 0, 0)}),
 ]
+# Each swing holds its follow-through until chainTick, the moment the next swing can start, and only
+# then eases back to idle. That way a chained swing starts from where this one ended.
 # "body" moves the whole player. x/y/z are blocks (y up, z forward); angles are degrees.
 # Body yaw is the opposite way to torso yaw: positive turns the player LEFT.
 BODY_1 = {0: {}, 3: {"y": -0.04, "z": -0.02, "pitch": -3, "yaw": -8},
           6: {"y": -0.10, "z": -0.05, "pitch": -6, "yaw": -16},
           8: {"y": -0.18, "z": 0.18, "pitch": 12, "yaw": 6},
           9: {"y": -0.22, "z": 0.28, "pitch": 20, "yaw": 16},
-          11: {"y": -0.22, "z": 0.28, "pitch": 20, "yaw": 16},
-          17: {}}
+          12: {"y": -0.22, "z": 0.28, "pitch": 20, "yaw": 16},
+          20: {}}
 for tick, easing, parts in LIGHT_1:
     parts["body"] = dict(BODY_1[tick], **{k: 0 for k in ("x", "y", "z", "pitch", "yaw", "roll")
                                          if k not in BODY_1[tick]})
@@ -135,9 +137,9 @@ LIGHT_2 = [
       (30, 0, 12), {"y": -0.20, "z": 0.22, "pitch": 12, "yaw": -14}),
     K(9, "INOUTSINE", (-84, 88, -10), (22, 28, -28), (10, 46, 0), (6, 30, 4), (-41, 0, 0), (29, 0, 0),
       (32, 0, 14), {"y": -0.21, "z": 0.24, "pitch": 13, "yaw": -18}),
-    K(10, "INOUTSINE", (-80, 82, -10), (22, 25, -28), (10, 42, 0), (6, 26, 4), (-40, 0, 0), (28, 0, 0),
+    K(11, "INOUTSINE", (-80, 82, -10), (22, 25, -28), (10, 42, 0), (6, 26, 4), (-40, 0, 0), (28, 0, 0),
       (30, 0, 12), {"y": -0.20, "z": 0.22, "pitch": 12, "yaw": -15}),
-    K(16, "INOUTSINE", **IDLE),
+    K(19, "INOUTSINE", **IDLE),
 ]
 
 # Overhead chop with a big forward step: the combo finisher.
@@ -153,7 +155,7 @@ LIGHT_3 = [
       (34, 0, 0), {"y": -0.27, "z": 0.34, "pitch": 16}),
     K(12, "INOUTSINE", (-26, -14, 0), (22, -20, -30), (18, -8, 0), (11, -4, 0), (35, 0, 0), (-51, 0, 0),
       (37, 0, 0), {"y": -0.28, "z": 0.36, "pitch": 17}),
-    K(14, "INOUTSINE", (-28, -12, 2), (20, -20, -30), (16, -8, 0), (10, -4, 0), (34, 0, 0), (-50, 0, 0),
+    K(16, "INOUTSINE", (-28, -12, 2), (20, -20, -30), (16, -8, 0), (10, -4, 0), (34, 0, 0), (-50, 0, 0),
       (34, 0, 0), {"y": -0.27, "z": 0.34, "pitch": 16}),
     K(22, "INOUTSINE", **IDLE),
 ]
@@ -171,7 +173,7 @@ HEAVY = [
       (40, 0, 0), {"y": -0.30, "z": 0.42, "pitch": 22}),
     K(17, "INOUTSINE", (-18, -16, 0), (-22, 18, 0), (21, -10, 0), (13, -4, 0), (37, 0, 0), (-54, 0, 0),
       (42, 0, 0), {"y": -0.32, "z": 0.44, "pitch": 24}),
-    K(21, "INOUTSINE", (-20, -14, 0), (-24, 18, 0), (20, -10, 0), (12, -4, 0), (36, 0, 0), (-52, 0, 0),
+    K(24, "INOUTSINE", (-20, -14, 0), (-24, 18, 0), (20, -10, 0), (12, -4, 0), (36, 0, 0), (-52, 0, 0),
       (40, 0, 0), {"y": -0.30, "z": 0.42, "pitch": 22}),
     K(31, "INOUTSINE", **IDLE),
 ]
@@ -182,11 +184,11 @@ CUSTOM = {"sword_light_1": LIGHT_1, "sword_light_2": LIGHT_2, "sword_light_3": L
 # (lungeTick, lungeStrength), knockback, windup, strike, follow-through
 ATTACKS = {
     "light": [
-        ("sword_light_1", (6, 9, 17, 5, 12), 1.0, 3.0, (70, -60), (6, 0.18), 0.0,
+        ("sword_light_1", (6, 9, 20, 5, 12), 1.0, 3.0, (70, -60), (6, 0.18), 0.0,
          pose((-95, 75, 20), (-20, 0, -20), (0, 35, 0), (8, 0, 0), (-8, 0, 0)),
          pose((-90, 0, 10), (10, 0, -30), (5, -5, 0), (-15, 0, 0), (15, 0, 0)),
          pose((-75, -60, 0), (25, 0, -30), (8, -35, 0), (-15, 0, 0), (15, 0, 0))),
-        ("sword_light_2", (5, 8, 16, 4, 11), 1.05, 3.0, (-70, 60), (5, 0.18), 0.0,
+        ("sword_light_2", (5, 8, 19, 4, 11), 1.05, 3.0, (-70, 60), (5, 0.18), 0.0,
          pose((-85, -65, -10), (15, 0, -25), (0, -35, 0), (-8, 0, 0), (8, 0, 0)),
          pose((-90, 5, -10), (-10, 0, -30), (5, 5, 0), (12, 0, 0), (-12, 0, 0)),
          pose((-80, 75, -10), (-25, 0, -25), (8, 35, 0), (12, 0, 0), (-12, 0, 0))),

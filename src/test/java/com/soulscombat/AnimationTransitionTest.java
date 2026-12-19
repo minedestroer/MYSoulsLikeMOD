@@ -167,6 +167,42 @@ class AnimationTransitionTest {
         assertEquals(-90, arm()[0], 8);
     }
 
+    private double comboWorstStep(boolean chained, String first, int chainTick, String second) {
+        idle();
+        run(10);
+        controller.playAction(load(first), 0);
+        run(chainTick);
+        controller.playAction(load(second), chained ? CombatAnimationController.CHAIN_SKIP_TICKS : 0, chained);
+        double overall = 0;
+        for (String part : new String[]{"rightArm", "leftArm", "torso", "rightLeg", "leftLeg", "head"}) {
+            double worst = 0;
+            double[] before = sample(part);
+            for (int i = 0; i < 3; i++) {
+                stack.tick();
+                double[] now = sample(part);
+                worst = Math.max(worst, distance(before, now));
+                before = now;
+            }
+            System.out.printf("   %s %s: %.1f%n", chained ? "chained" : "cold   ", part, worst);
+            overall = Math.max(overall, worst);
+        }
+        return overall;
+    }
+
+    @Test
+    void chainedSwingsBlendMoreGentlyThanCold() {
+        String[][] pairs = {{"sword_light_1", "sword_light_2"}, {"sword_light_2", "sword_light_3"}, {"sword_light_3", "sword_light_1"}};
+        int[] chain = {12, 11, 16};
+        for (int i = 0; i < 3; i++) {
+            var a = new AnimationTransitionTest();
+            var b = new AnimationTransitionTest();
+            double cold = a.comboWorstStep(false, pairs[i][0], chain[i], pairs[i][1]);
+            double warm = b.comboWorstStep(true, pairs[i][0], chain[i], pairs[i][1]);
+            System.out.printf("%s -> %s: cold %.1f deg/tick, chained %.1f%n", pairs[i][0], pairs[i][1], cold, warm);
+            assertTrue(warm <= cold + 0.01);
+        }
+    }
+
     @Test
     void interruptReturnsToStance() {
         idle();

@@ -3,8 +3,8 @@
  "name": "sword_light_1",
  "emote": {
   "beginTick": 0,
-  "endTick": 17,
-  "stopTick": 18,
+  "endTick": 20,
+  "stopTick": 21,
   "isLoop": false,
   "degrees": true,
   "moves": [
@@ -459,7 +459,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "head": {
      "pitch": 12,
@@ -468,7 +468,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "rightArm": {
      "pitch": -45,
@@ -477,7 +477,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "leftArm": {
      "pitch": 24,
@@ -486,7 +486,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "torso": {
      "pitch": 30,
@@ -495,7 +495,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "rightLeg": {
      "pitch": 34,
@@ -504,7 +504,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "leftLeg": {
      "pitch": -48,
@@ -513,7 +513,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "rightItem": {
      "pitch": 38,
@@ -522,7 +522,7 @@
     }
    },
    {
-    "tick": 11,
+    "tick": 12,
     "easing": "INOUTSINE",
     "body": {
      "y": -0.22,
@@ -534,7 +534,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "head": {
      "pitch": 0,
@@ -543,7 +543,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "rightArm": {
      "pitch": -30,
@@ -552,7 +552,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "leftArm": {
      "pitch": -12,
@@ -561,7 +561,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "torso": {
      "pitch": 0,
@@ -570,7 +570,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "rightLeg": {
      "pitch": -8,
@@ -579,7 +579,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "leftLeg": {
      "pitch": 10,
@@ -588,7 +588,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "rightItem": {
      "pitch": 0,
@@ -597,7 +597,7 @@
     }
    },
    {
-    "tick": 17,
+    "tick": 20,
     "easing": "INOUTSINE",
     "body": {
      "x": 0,

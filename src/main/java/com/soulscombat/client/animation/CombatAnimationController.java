@@ -23,6 +23,10 @@ public final class CombatAnimationController {
 
     public static final int STANCE_FADE = 5;
     public static final int ATTACK_FADE = 2;
+    /** Longer blend when a swing follows another one, so the body flows between them. */
+    public static final int CHAIN_FADE = 5;
+    /** A chained swing skips this much of its idle lead-in, so it never passes through the idle pose. */
+    public static final int CHAIN_SKIP_TICKS = 2;
     public static final int RECOVERY_FADE = 4;
     public static final int INTERRUPT_FADE = 2;
 
@@ -57,10 +61,15 @@ public final class CombatAnimationController {
     }
 
     public void playAction(KeyframeAnimation animation, int startTick) {
+        playAction(animation, startTick, false);
+    }
+
+    /** @param chained true when this swing starts while the previous one is still on screen */
+    public void playAction(KeyframeAnimation animation, int startTick, boolean chained) {
         var player = new KeyframeAnimationPlayer(animation, startTick)
                 .setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL)
                 .setFirstPersonConfiguration(new FirstPersonConfiguration(true, true, true, true));
-        action.replaceAnimationWithFade(fade(ATTACK_FADE), player, true);
+        action.replaceAnimationWithFade(fade(chained ? CHAIN_FADE : ATTACK_FADE), player, true);
     }
 
     /** Blend back to the stance. Call RECOVERY_FADE ticks before the attack ends. */

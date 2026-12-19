@@ -28,8 +28,10 @@ public final class ClientCombatState {
     public static void onAttack(Payloads.Attack payload) {
         var player = find(payload.entityId());
         if (player == null) return;
+        // Still mid-swing when the next one arrives: blend the two instead of restarting from idle.
+        boolean chained = payload.startTick() == 0 && ATTACKS.containsKey(payload.entityId());
         ATTACKS.put(payload.entityId(), new Active(payload));
-        AnimationManager.play(player, payload.animation(), payload.startTick());
+        AnimationManager.play(player, payload.animation(), payload.startTick(), chained);
     }
 
     public static void onStop(int entityId) {

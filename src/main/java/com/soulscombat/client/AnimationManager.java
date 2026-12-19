@@ -79,10 +79,11 @@ public final class AnimationManager {
         return null;
     }
 
-    static void play(AbstractClientPlayer player, String animationId, int startTick) {
+    static void play(AbstractClientPlayer player, String animationId, int startTick, boolean chained) {
         var tracked = tracked(player);
         var animation = find(animationId);
-        if (tracked != null && animation != null) tracked.controller().playAction(animation, startTick);
+        if (tracked != null && animation != null) tracked.controller().playAction(animation,
+                chained ? startTick + CombatAnimationController.CHAIN_SKIP_TICKS : startTick, chained);
     }
 
     static void finish(AbstractClientPlayer player) {
