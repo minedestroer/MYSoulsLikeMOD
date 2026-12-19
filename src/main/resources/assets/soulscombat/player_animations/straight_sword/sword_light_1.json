@@ -11,6 +11,15 @@
    {
     "tick": 0,
     "easing": "OUTQUAD",
+    "head": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    }
+   },
+   {
+    "tick": 0,
+    "easing": "OUTQUAD",
     "rightArm": {
      "pitch": -30,
      "yaw": 12,
@@ -60,6 +69,15 @@
      "pitch": 0,
      "yaw": 0,
      "roll": 0
+    }
+   },
+   {
+    "tick": 3,
+    "easing": "INOUTSINE",
+    "head": {
+     "pitch": -4,
+     "yaw": 14,
+     "roll": 4
     }
    },
    {
@@ -119,6 +137,15 @@
    {
     "tick": 6,
     "easing": "INQUART",
+    "head": {
+     "pitch": -6,
+     "yaw": 24,
+     "roll": 6
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "INQUART",
     "rightArm": {
      "pitch": -170,
      "yaw": 40,
@@ -168,6 +195,15 @@
      "pitch": -40,
      "yaw": 0,
      "roll": 25
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "LINEAR",
+    "head": {
+     "pitch": 10,
+     "yaw": -6,
+     "roll": -4
     }
    },
    {
@@ -227,6 +263,15 @@
    {
     "tick": 9,
     "easing": "OUTQUAD",
+    "head": {
+     "pitch": 14,
+     "yaw": -20,
+     "roll": -6
+    }
+   },
+   {
+    "tick": 9,
+    "easing": "OUTQUAD",
     "rightArm": {
      "pitch": -55,
      "yaw": -55,
@@ -281,6 +326,15 @@
    {
     "tick": 11,
     "easing": "INOUTSINE",
+    "head": {
+     "pitch": 12,
+     "yaw": -20,
+     "roll": -6
+    }
+   },
+   {
+    "tick": 11,
+    "easing": "INOUTSINE",
     "rightArm": {
      "pitch": -45,
      "yaw": -60,
@@ -330,6 +384,15 @@
      "pitch": 70,
      "yaw": 0,
      "roll": -10
+    }
+   },
+   {
+    "tick": 17,
+    "easing": "INOUTSINE",
+    "head": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
     }
    },
    {
