@@ -67,7 +67,8 @@ def animation(name, duration, active_start, active_end, windup, strike, follow):
 def hand_keys(name, duration, keys):
     """Full control: keys are (tick, easing, {part: (pitch, yaw, roll)}). Parts may include rightItem,
     which turns the held blade separately from the arm."""
-    moves = [{"tick": t, "easing": easing, part: dict(zip(AXES, angles))}
+    moves = [{"tick": t, "easing": easing,
+              part: (angles if isinstance(angles, dict) else dict(zip(AXES, angles)))}
              for t, easing, p in keys for part, angles in p.items()]
     return {"version": 3, "name": name,
             "emote": {"beginTick": 0, "endTick": duration, "stopTick": duration + 1,
@@ -84,14 +85,30 @@ LIGHT_1 = [
     (6, "INQUART", {"head": (-6, 24, 6), "rightArm": (-170, 40, 28), "leftArm": (-5, -35, -40), "torso": (-10, 42, 0),
                     "rightLeg": (22, 0, 0), "leftLeg": (-22, 0, 0), "rightItem": (-40, 0, 25)}),
     (8, "LINEAR", {"head": (10, -6, -4), "rightArm": (-100, -5, 12), "leftArm": (10, -25, -35), "torso": (20, -22, 0),
-                   "rightLeg": (32, 0, 0), "leftLeg": (-45, 0, 0), "rightItem": (50, 0, 10)}),
+                   "rightLeg": (32, 0, 0), "leftLeg": (-45, 0, 0), "rightItem": (30, 0, 10)}),
     (9, "OUTQUAD", {"head": (14, -20, -6), "rightArm": (-55, -55, 6), "leftArm": (22, -15, -30), "torso": (30, -38, 0),
-                    "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (70, 0, -10)}),
+                    "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (38, 0, -10)}),
     (11, "INOUTSINE", {"head": (12, -20, -6), "rightArm": (-45, -60, 6), "leftArm": (24, -15, -30), "torso": (30, -38, 0),
-                       "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (70, 0, -10)}),
+                       "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (38, 0, -10)}),
     (17, "INOUTSINE", {"head": (0, 0, 0), "rightArm": (-30, 12, 8), "leftArm": (-12, -8, -12), "torso": (0, 14, 0),
                        "rightLeg": L, "leftLeg": R, "rightItem": (0, 0, 0)}),
 ]
+# "body" moves the whole player. x/y/z are blocks (y up, z forward); angles are degrees.
+# Body yaw is the opposite way to torso yaw: positive turns the player LEFT.
+BODY_1 = {0: {}, 3: {"y": -0.04, "z": -0.02, "pitch": -3, "yaw": -8},
+          6: {"y": -0.10, "z": -0.05, "pitch": -6, "yaw": -16},
+          8: {"y": -0.18, "z": 0.18, "pitch": 12, "yaw": 6},
+          9: {"y": -0.22, "z": 0.28, "pitch": 20, "yaw": 16},
+          11: {"y": -0.22, "z": 0.28, "pitch": 20, "yaw": 16},
+          17: {}}
+for tick, easing, parts in LIGHT_1:
+    parts["body"] = dict(BODY_1[tick], **{k: 0 for k in ("x", "y", "z", "pitch", "yaw", "roll")
+                                         if k not in BODY_1[tick]})
+# A small overshoot after the cut, then settle: the blade follows through instead of stopping dead.
+LIGHT_1.insert(5, (10, "INOUTSINE", {
+    "rightArm": (-48, -68, 6), "leftArm": (24, -15, -30), "torso": (32, -42, 0), "head": (12, -22, -6),
+    "rightLeg": (34, 0, 0), "leftLeg": (-48, 0, 0), "rightItem": (42, 0, -12),
+    "body": {"x": 0, "y": -0.23, "z": 0.30, "pitch": 22, "yaw": 20, "roll": 0}}))
 CUSTOM = {"sword_light_1": LIGHT_1}
 
 

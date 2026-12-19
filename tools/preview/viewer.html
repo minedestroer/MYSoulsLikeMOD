@@ -56,7 +56,14 @@ function place(name, local, pose) {
   const q = rotate(local, (r.pitch||0)*rad, (r.yaw||0)*rad, (r.roll||0)*rad);
   return [q[0]+p.pivot[0], q[1]+p.pivot[1], q[2]+p.pivot[2]];
 }
-const world = ([x,y,z]) => [x, 24-y, -z];
+// Whole-body motion (the "body" part): entity space is x left, y up, z forward, in pixels here.
+let bodyPose = {};
+function world([x,y,z]) {
+  const b = bodyPose, rad = Math.PI/180, PIV = [0, 11.2, 0];
+  let p = [x, 24-y, -z];
+  p = rotate([p[0]-PIV[0], p[1]-PIV[1], p[2]-PIV[2]], (b.pitch||0)*rad, (b.yaw||0)*rad, (b.roll||0)*rad);
+  return [p[0]+PIV[0]+(b.x||0)*16, p[1]+PIV[1]+(b.y||0)*16, p[2]+PIV[2]+(b.z||0)*16];
+}
 function project([x,y,z]) {
   const cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
   const x1 = x*cy - z*sy, z1 = x*sy + z*cy;           // z1 > 0: toward the camera at yaw 0
@@ -97,6 +104,7 @@ function draw() {
     const s = Math.sin(t/cur.end*Math.PI*2) * (cur.name.includes('run')?55:30);
     pose.rightLeg={pitch:s}; pose.leftLeg={pitch:-s};
   }
+  bodyPose = pose.body || {};
   g.clearRect(0,0,cv.width,cv.height); floor(attack);
   const faces=[];
   for (const [n,p] of Object.entries(PARTS)) boxFaces(n, p.box, p.color, pose, faces);
